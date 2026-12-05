@@ -6,7 +6,7 @@ Site demonstrativo para clínica, criado como projeto de portfólio.
 
 ## 🔗 Demonstração ao vivo
 
-[https://muse.ai/s/site-clinica-demo-xuxr6xpx0xjxsg950/u4dL9FiygSUIR1K03rH_EFPkQkn4nbwgbMDyN0Jzhck](https://muse.ai/s/site-clinica-demo-xuxr6xpx0xjxsg950/u4dL9FiygSUIR1K03rH_EFPkQkn4nbwgbMDyN0Jzhck)
+[https://vinicalsouza.github.io/clinica-vitta/](https://vinicalsouza.github.io/clinica-vitta/)
 
 ## 📅 Data
 
