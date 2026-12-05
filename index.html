@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Clínica Vitta — clínica médica multiespecialidades em São Roque/SP. Consultas, exames e fisioterapia com agendamento pelo WhatsApp." />
+    <link rel="icon" href="data:," />
+    <title>Clínica Vitta — Medicina e Bem-Estar em São Roque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfcfb;
+        --surface: #ffffff;
+        --surface-2: #eef6f3;
+        --ink: #17322c;
+        --ink-soft: #47635b;
+        --line: #d9e6e1;
+        --teal: #0d7a6a;
+        --teal-dark: #0a5c50;
+        --teal-deep: #0b3d35;
+        --accent: #e8a33d;
+        --accent-ink: #7a4d08;
+        --wa: #1faa55;
+        --wa-dark: #178a44;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(11, 61, 53, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1714;
+          --surface: #14231e;
+          --surface-2: #182b24;
+          --ink: #e6f2ed;
+          --ink-soft: #a7c2b8;
+          --line: #27423a;
+          --teal: #2cb39c;
+          --teal-dark: #35c2a8;
+          --teal-deep: #0a2a24;
+          --accent: #f0b45a;
+          --accent-ink: #f5cd8d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 1rem;
+      }
+      img { max-width: 100%; display: block; }
+      h1, h2, h3 { font-family: "Lora", Georgia, serif; line-height: 1.2; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--teal-dark); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* Top bar */
+      .topbar { background: var(--teal-deep); color: #dcefe9; font-size: 0.85rem; }
+      .topbar .wrap { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; align-items: center; justify-content: space-between; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+      .topbar a { color: #fff; text-decoration: none; font-weight: 700; }
+      .topbar a:hover { text-decoration: underline; }
+
+      /* Header */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; gap: 1rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+      .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); margin-right: auto; }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 12px; flex: none;
+        background: var(--teal); color: #fff; display: grid; place-items: center;
+      }
+      .brand-name { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
+      .brand-name small { display: block; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+      nav.main { display: none; }
+      nav.main a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.5rem 0.65rem; border-radius: 8px; }
+      nav.main a:hover { background: var(--surface-2); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        border: 0; cursor: pointer; text-decoration: none;
+        font: inherit; font-weight: 700; border-radius: 10px;
+        padding: 0.65rem 1.2rem; min-height: 2.75rem;
+      }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-dark); }
+      .btn-teal { background: var(--teal); color: #fff; }
+      .btn-teal:hover { background: var(--teal-dark); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-ghost:hover { border-color: var(--teal); color: var(--teal-dark); }
+      .header-cta { display: none; }
+      .menu-btn {
+        background: transparent; border: 1.5px solid var(--line); border-radius: 10px;
+        width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: var(--ink);
+      }
+      .mobile-nav { display: none; border-top: 1px solid var(--line); padding: 0.5rem 1.25rem 1rem; background: var(--surface); }
+      .mobile-nav.open { display: block; }
+      .mobile-nav a { display: block; padding: 0.7rem 0.25rem; color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
+      .mobile-nav a:last-of-type { border-bottom: 0; }
+      @media (min-width: 900px) {
+        nav.main { display: flex; gap: 0.15rem; }
+        .header-cta { display: inline-flex; }
+        .menu-btn { display: none; }
+        .mobile-nav { display: none !important; }
+      }
+
+      /* Hero */
+      .hero { background: var(--surface-2); border-bottom: 1px solid var(--line); }
+      .hero-in { display: grid; gap: 2rem; padding-top: 2.5rem; padding-bottom: 3rem; align-items: center; }
+      .hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 700; }
+      .hero h1 em { font-style: italic; color: var(--teal); }
+      .hero .lead { margin-top: 1rem; font-size: 1.08rem; color: var(--ink-soft); max-width: 34rem; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+      .hero-points { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.4rem; font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); list-style: none; padding: 0; }
+      .hero-points li { display: flex; align-items: center; gap: 0.45rem; }
+      .hero-points svg { color: var(--teal); flex: none; }
+      .hero-photo { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+      .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
+      @media (min-width: 900px) {
+        .hero-in { grid-template-columns: 1.05fr 1fr; padding-top: 3.5rem; padding-bottom: 4rem; }
+        .hero-photo img { aspect-ratio: 4 / 3; }
+      }
+
+      /* Stats */
+      .stats { border-bottom: 1px solid var(--line); background: var(--surface); }
+      .stats-in { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding-top: 1.6rem; padding-bottom: 1.6rem; text-align: center; }
+      .stat b { display: block; font-family: "Lora", Georgia, serif; font-size: 1.7rem; color: var(--teal-dark); }
+      .stat span { font-size: 0.88rem; color: var(--ink-soft); font-weight: 600; }
+      @media (min-width: 800px) { .stats-in { grid-template-columns: repeat(4, 1fr); } }
+
+      /* Sections */
+      section.block { padding: 3.2rem 0; }
+      section.block.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .sec-head { max-width: 40rem; margin-bottom: 2rem; }
+      .sec-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
+      .sec-head p { margin-top: 0.6rem; color: var(--ink-soft); }
+      .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+      /* Specialties */
+      .spec-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .spec-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 980px) { .spec-grid { grid-template-columns: repeat(3, 1fr); } }
+      .spec {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem;
+      }
+      .alt .spec { background: var(--bg); }
+      .spec-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--surface-2); color: var(--teal); display: grid; place-items: center; }
+      .spec h3 { font-size: 1.15rem; }
+      .spec p { color: var(--ink-soft); font-size: 0.95rem; }
+      .spec a { margin-top: auto; font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+      .spec a:hover { text-decoration: underline; }
+
+      /* Split features */
+      .split { display: grid; gap: 2rem; align-items: center; }
+      @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } .split.flip .split-photo { order: 2; } }
+      .split-photo { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+      .split-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+      .split h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+      .split .txt p { margin-top: 0.8rem; color: var(--ink-soft); }
+      .checklist { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: 0.55rem; }
+      .checklist li { display: flex; gap: 0.55rem; align-items: flex-start; font-weight: 600; font-size: 0.97rem; }
+      .checklist svg { color: var(--teal); flex: none; margin-top: 0.2rem; }
+
+      /* Team */
+      .team-grid { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+      @media (min-width: 700px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+      .doc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .alt .doc { background: var(--bg); }
+      .doc img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: top; }
+      .doc-body { padding: 1.1rem 1.2rem 1.3rem; }
+      .doc-body h3 { font-size: 1.12rem; }
+      .doc-body .role { color: var(--teal-dark); font-weight: 700; font-size: 0.9rem; }
+      .doc-body p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.4rem; }
+      .doc-body .crm { margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); }
+
+      /* IMC */
+      .imc-box {
+        background: var(--teal-deep); color: #eaf5f1; border-radius: 20px;
+        padding: 2rem 1.5rem; display: grid; gap: 1.8rem;
+      }
+      @media (min-width: 900px) { .imc-box { grid-template-columns: 1.1fr 1fr; padding: 2.4rem; } }
+      .imc-box h2 { color: #fff; font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .imc-box p { color: #bcd8cf; margin-top: 0.6rem; }
+      .imc-form { display: grid; gap: 0.9rem; align-content: start; }
+      .imc-form label { font-weight: 700; font-size: 0.9rem; display: grid; gap: 0.35rem; }
+      .imc-form input {
+        font: inherit; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid #2c5a50;
+        background: #103f36; color: #fff; width: 100%;
+      }
+      .imc-result { background: #103f36; border: 1px solid #2c5a50; border-radius: 12px; padding: 1rem 1.1rem; min-height: 4.5rem; }
+      .imc-result b { font-size: 1.5rem; font-family: "Lora", Georgia, serif; }
+      .imc-result .faixa { font-weight: 700; color: var(--accent); }
+
+      /* Convênios + depoimentos */
+      .convenios { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .convenios span {
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 0.5rem 1rem;
+        font-weight: 700; font-size: 0.92rem; background: var(--surface);
+      }
+      .depo-grid { display: grid; gap: 1rem; margin-top: 2.2rem; grid-template-columns: 1fr; }
+      @media (min-width: 800px) { .depo-grid { grid-template-columns: repeat(3, 1fr); } }
+      .depo { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; background: var(--surface); }
+      .depo .stars { color: var(--accent); letter-spacing: 0.15em; font-size: 0.95rem; }
+      .depo p { margin-top: 0.6rem; font-size: 0.97rem; }
+      .depo footer { margin-top: 0.9rem; font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); }
+
+      /* Agendamento */
+      .book-grid { display: grid; gap: 2rem; }
+      @media (min-width: 900px) { .book-grid { grid-template-columns: 1.2fr 1fr; } }
+      form.book { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; box-shadow: var(--shadow); display: grid; gap: 1rem; }
+      .alt form.book { background: var(--bg); }
+      form.book label { font-weight: 700; font-size: 0.92rem; display: grid; gap: 0.35rem; }
+      form.book input, form.book select, form.book textarea {
+        font: inherit; font-weight: 500; padding: 0.6rem 0.75rem; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); width: 100%;
+      }
+      form.book input:focus, form.book select:focus, form.book textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+      .form-row { display: grid; gap: 1rem; }
+      @media (min-width: 560px) { .form-row { grid-template-columns: 1fr 1fr; } }
+      .form-note { font-size: 0.85rem; color: var(--ink-soft); }
+      .form-ok { display: none; background: var(--surface-2); border: 1px solid var(--teal); border-radius: 12px; padding: 1rem 1.1rem; font-weight: 600; }
+      .form-ok.show { display: block; }
+      .info-card { background: var(--surface-2); border-radius: 18px; padding: 1.6rem; display: grid; gap: 1.2rem; align-content: start; }
+      .info-card h3 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+      .info-card p, .info-card li { color: var(--ink-soft); font-size: 0.96rem; }
+      .hours { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+      .hours li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--line); padding-bottom: 0.3rem; }
+      .hours li:last-child { border-bottom: 0; }
+      .hours b { color: var(--ink); }
+
+      /* FAQ */
+      .faq { display: grid; gap: 0.7rem; max-width: 46rem; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.2rem 1.2rem; }
+      .faq summary { cursor: pointer; font-weight: 700; padding: 0.8rem 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 1.4rem; color: var(--teal); font-weight: 400; }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { padding-bottom: 1rem; color: var(--ink-soft); }
+
+      /* Footer */
+      footer.site { background: var(--teal-deep); color: #c4ddd4; margin-top: 0; }
+      .foot-grid { display: grid; gap: 2rem; padding: 2.6rem 0 2rem; }
+      @media (min-width: 800px) { .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+      footer.site h3 { color: #fff; font-size: 1.05rem; margin-bottom: 0.7rem; }
+      footer.site a { color: #c4ddd4; text-decoration: none; }
+      footer.site a:hover { color: #fff; text-decoration: underline; }
+      .foot-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+      .foot-bottom { border-top: 1px solid #1d4a41; padding: 1.1rem 0 1.4rem; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; justify-content: space-between; }
+
+      /* WhatsApp float */
+      .wa-float {
+        position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+        width: 58px; height: 58px; border-radius: 50%; background: var(--wa);
+        display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      }
+      .wa-float:hover { background: var(--wa-dark); }
+
+      /* Conteúdo sempre visível: sem animação de entrada que esconda seções. */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap">
+        <span>Seg a Sex, 7h às 19h · Sáb, 8h às 12h</span>
+        <span>Central de agendamento: <a href="tel:+551147154200">(11) 4715-4200</a></span>
+      </div>
+    </div>
+
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="#inicio" aria-label="Clínica Vitta — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name">Clínica Vitta<small>Medicina e bem-estar</small></span>
+        </a>
+        <nav class="main" aria-label="Navegação principal">
+          <a href="#especialidades">Especialidades</a>
+          <a href="#clinica">A clínica</a>
+          <a href="#equipe">Equipe</a>
+          <a href="#convenios">Convênios</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a class="btn btn-teal header-cta" href="#agendar">Agendar consulta</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#clinica">A clínica</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#convenios">Convênios</a>
+        <a href="#contato">Contato</a>
+        <a href="#agendar">Agendar consulta</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div>
+            <h1>Cuidado com a sua saúde, <em>sem complicação</em></h1>
+            <p class="lead">Consultas, exames e fisioterapia em um só lugar, no centro de São Roque. Equipe atenciosa, horários que cabem na sua rotina e agendamento em menos de um minuto pelo WhatsApp.</p>
+            <div class="hero-actions">
+              <a class="btn btn-wa" href="#agendar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+                Agendar pelo WhatsApp
+              </a>
+              <a class="btn btn-ghost" href="#especialidades">Ver especialidades</a>
+            </div>
+            <ul class="hero-points">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Atendimento no mesmo dia</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Convênios e particular</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Resultados de exames online</li>
+            </ul>
+          </div>
+          <div class="hero-photo">
+            <img src="assets/hero.jpg" alt="Médico da Clínica Vitta conversando com paciente durante uma consulta em consultório claro e moderno" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="wrap stats-in">
+          <div class="stat"><b>+12 anos</b><span>cuidando de São Roque e região</span></div>
+          <div class="stat"><b>6</b><span>especialidades médicas e fisioterapia</span></div>
+          <div class="stat"><b>+40 mil</b><span>pacientes atendidos</span></div>
+          <div class="stat"><b>4,9 de 5</b><span>avaliação média dos pacientes</span></div>
+        </div>
+      </div>
+
+      <!-- ESPECIALIDADES -->
+      <section class="block" id="especialidades">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Especialidades</h2>
+            <p>Do check-up anual ao acompanhamento contínuo, você encontra o especialista certo sem precisar sair da cidade.</p>
+          </div>
+          <div class="spec-grid">
+            <article class="spec reveal">
+              <span class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.7 12c-2.2 4.4-9.7 9-9.7 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h3>Cardiologia</h3>
+              <p>Prevenção, diagnóstico e acompanhamento de doenças do coração, com teste ergométrico, MAPA e Holter na própria clínica.</p>
+              <a href="#agendar" data-spec="Cardiologia">Agendar consulta →</a>
+            </article>
+            <article class="spec reveal">
+              <span class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <h3>Clínica Geral</h3>
+              <p>O primeiro cuidado para toda a família: avaliação completa, check-up, renovação de receitas e encaminhamento ao especialista ideal.</p>
+              <a href="#agendar" data-spec="Clínica Geral">Agendar consulta →</a>
+            </article>
+            <article class="spec reveal">
+              <span class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 10v4m0 0-3 6m3-6 3 6M8.5 12.5 12 14l3.5-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h3>Pediatria</h3>
+              <p>Acompanhamento do crescimento, vacinas e puericultura com atendimento acolhedor para crianças e tranquilidade para os pais.</p>
+              <a href="#agendar" data-spec="Pediatria">Agendar consulta →</a>
+            </article>
+            <article class="spec reveal">
+              <span class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5c1.8 1.6 1.8 7.4 0 9-1.8-1.6-1.8-7.4 0-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <h3>Ginecologia</h3>
+              <p>Saúde da mulher em todas as fases: preventivo, pré-natal, planejamento familiar e acompanhamento da menopausa.</p>
+              <a href="#agendar" data-spec="Ginecologia">Agendar consulta →</a>
+            </article>
+            <article class="spec reveal">
+              <span class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm10 11a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM8.8 8.2 15.2 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <h3>Ortopedia</h3>
+              <p>Dores nas costas, joelhos e ombros, lesões esportivas e fraturas, com raio-X digital e imobilização no local.</p>
+              <a href="#agendar" data-spec="Ortopedia">Agendar consulta →</a>
+            </article>
+            <article class="spec reveal">
+              <span class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <h3>Dermatologia</h3>
+              <p>Saúde da pele, cabelos e unhas: acne, manchas, alergias, mapeamento de pintas e procedimentos estéticos seguros.</p>
+              <a href="#agendar" data-spec="Dermatologia">Agendar consulta →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- A CLÍNICA -->
+      <section class="block alt" id="clinica">
+        <div class="wrap split">
+          <div class="split-photo reveal">
+            <img src="assets/recepcao.jpg" alt="Recepção ampla e iluminada da Clínica Vitta, com balcão de atendimento e sala de espera confortável" loading="lazy" />
+          </div>
+          <div class="txt reveal">
+            <h2>Uma clínica pensada para você se sentir bem</h2>
+            <p>Desde 2013, a Clínica Vitta reúne médicos, exames e fisioterapia em um espaço moderno no centro de São Roque — sem filas demoradas e sem burocracia.</p>
+            <ul class="checklist">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Laboratório de análises e exames de imagem no local</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Consultórios acessíveis e sala de espera climatizada</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Prontuário eletrônico e resultados online</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Estacionamento próprio e ponto de ônibus em frente</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEDIATRIA -->
+      <section class="block">
+        <div class="wrap split flip">
+          <div class="split-photo reveal">
+            <img src="assets/pediatria.jpg" alt="Pediatra examinando uma criança com estetoscópio durante consulta, com a mãe acompanhando" loading="lazy" />
+          </div>
+          <div class="txt reveal">
+            <h2>Pediatria que acolhe a família inteira</h2>
+            <p>Consultório lúdico, tempo de consulta sem pressa e orientação clara para os pais em cada fase: do primeiro mês de vida à adolescência.</p>
+            <ul class="checklist">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Puericultura e acompanhamento do desenvolvimento</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Calendário vacinal completo, particular e convênios</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Encaixes no mesmo dia para febre e sintomas agudos</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FISIOTERAPIA -->
+      <section class="block alt">
+        <div class="wrap split">
+          <div class="split-photo reveal">
+            <img src="assets/fisio.jpg" alt="Paciente fazendo exercício de reabilitação em barras paralelas com ajuda de fisioterapeuta" loading="lazy" />
+          </div>
+          <div class="txt reveal">
+            <h2>Fisioterapia e reabilitação</h2>
+            <p>Recupere movimento e qualidade de vida com planos de tratamento individuais: pós-operatório, dores crônicas, lesões esportivas e reabilitação neurológica.</p>
+            <ul class="checklist">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Avaliação fisioterapêutica gratuita na primeira sessão</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> RPG, pilates clínico e terapia manual</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Pacotes mensais com desconto para tratamentos contínuos</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EQUIPE -->
+      <section class="block" id="equipe">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Conheça nossa equipe</h2>
+            <p>Profissionais experientes, que atendem com calma e explicam cada etapa do seu tratamento.</p>
+          </div>
+          <div class="team-grid">
+            <article class="doc reveal">
+              <img src="assets/dra1.jpg" alt="Retrato da Dra. Mariana Costa, de jaleco branco e estetoscópio, sorrindo" loading="lazy" />
+              <div class="doc-body">
+                <h3>Dra. Mariana Costa</h3>
+                <p class="role">Clínica Geral e Medicina Preventiva</p>
+                <p>Mais de 12 anos de experiência em atenção primária e check-ups preventivos para toda a família.</p>
+                <p class="crm">CRM-SP 128.456</p>
+              </div>
+            </article>
+            <article class="doc reveal">
+              <img src="assets/dr1.jpg" alt="Retrato do Dr. Rafael Almeida, de jaleco branco e estetoscópio, sorrindo" loading="lazy" />
+              <div class="doc-body">
+                <h3>Dr. Rafael Almeida</h3>
+                <p class="role">Cardiologia</p>
+                <p>Especialista em prevenção cardiovascular, hipertensão e acompanhamento de atletas amadores.</p>
+                <p class="crm">CRM-SP 142.907</p>
+              </div>
+            </article>
+            <article class="doc reveal">
+              <img src="assets/dra2.jpg" alt="Retrato da Dra. Juliana Prado, de jaleco branco e estetoscópio, de braços cruzados e sorrindo" loading="lazy" />
+              <div class="doc-body">
+                <h3>Dra. Juliana Prado</h3>
+                <p class="role">Pediatria</p>
+                <p>Dedica-se à puericultura e ao desenvolvimento infantil, com atendimento humanizado para crianças e pais.</p>
+                <p class="crm">CRM-SP 156.332</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMC -->
+      <section class="block" style="padding-top:0">
+        <div class="wrap">
+          <div class="imc-box reveal">
+            <div>
+              <h2>Como está o seu IMC?</h2>
+              <p>O Índice de Massa Corporal é um primeiro sinal de como anda a sua saúde. Calcule agora e, se o resultado estiver fora da faixa saudável, agende uma avaliação com nossa equipe — sem compromisso.</p>
+            </div>
+            <form class="imc-form" id="imcForm">
+              <label>Peso (kg)
+                <input type="number" id="imcPeso" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Ex.: 72,5" required />
+              </label>
+              <label>Altura (m)
+                <input type="number" id="imcAltura" inputmode="decimal" step="0.01" min="0.8" max="2.6" placeholder="Ex.: 1,70" required />
+              </label>
+              <button class="btn" type="submit" style="background:var(--accent);color:#231600">Calcular meu IMC</button>
+              <div class="imc-result" id="imcResult" aria-live="polite">Preencha peso e altura para ver o seu resultado.</div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONVÊNIOS + DEPOIMENTOS -->
+      <section class="block alt" id="convenios" style="padding-top:3.2rem">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Convênios aceitos</h2>
+            <p>Atendemos os principais planos de saúde e também consultas particulares com valores acessíveis. Confirme a cobertura do seu plano ao agendar.</p>
+          </div>
+          <div class="convenios reveal">
+            <span>Unimed</span><span>Bradesco Saúde</span><span>SulAmérica</span><span>Amil</span>
+            <span>NotreDame Intermédica</span><span>Hapvida</span><span>Porto Seguro Saúde</span><span>Particular</span>
+          </div>
+          <div class="depo-grid">
+            <article class="depo reveal">
+              <div class="stars" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+              <p>“Consigo marcar, ser atendida no horário e ainda fazer os exames no mesmo lugar. A Dra. Mariana explica tudo com uma calma que dá confiança.”</p>
+              <footer>Fernanda R. — paciente de Clínica Geral</footer>
+            </article>
+            <article class="depo reveal">
+              <div class="stars" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+              <p>“Levo meus dois filhos à Dra. Juliana desde bebês. O consultório é acolhedor e ela sempre arranja um encaixe quando eles adoecem.”</p>
+              <footer>Camila T. — mãe de pacientes da Pediatria</footer>
+            </article>
+            <article class="depo reveal">
+              <div class="stars" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+              <p>“Depois da cirurgia no joelho, fiz toda a reabilitação na fisioterapia da Vitta. Em três meses voltei a correr. Equipe nota dez.”</p>
+              <footer>André M. — paciente de Fisioterapia</footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENDAMENTO -->
+      <section class="block" id="agendar">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Agende sua consulta</h2>
+            <p>Preencha os dados abaixo e confirme pelo WhatsApp. Nossa equipe responde em horário comercial e confirma o melhor horário para você.</p>
+          </div>
+          <div class="book-grid">
+            <form class="book reveal" id="bookForm">
+              <div class="form-row">
+                <label>Seu nome
+                  <input type="text" id="bkNome" autocomplete="name" placeholder="Nome completo" required />
+                </label>
+                <label>Seu WhatsApp
+                  <input type="tel" id="bkFone" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>Especialidade
+                  <select id="bkEsp" required>
+                    <option value="">Selecione…</option>
+                    <option>Clínica Geral</option>
+                    <option>Cardiologia</option>
+                    <option>Pediatria</option>
+                    <option>Ginecologia</option>
+                    <option>Ortopedia</option>
+                    <option>Dermatologia</option>
+                    <option>Fisioterapia</option>
+                    <option>Exames laboratoriais</option>
+                  </select>
+                </label>
+                <label>Convênio
+                  <select id="bkConv">
+                    <option>Particular</option>
+                    <option>Unimed</option>
+                    <option>Bradesco Saúde</option>
+                    <option>SulAmérica</option>
+                    <option>Amil</option>
+                    <option>NotreDame Intermédica</option>
+                    <option>Hapvida</option>
+                    <option>Porto Seguro Saúde</option>
+                    <option>Outro</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label>Data preferida
+                  <input type="date" id="bkData" required />
+                </label>
+                <label>Período
+                  <select id="bkPeriodo">
+                    <option>Manhã</option>
+                    <option>Tarde</option>
+                    <option>Primeiro horário disponível</option>
+                  </select>
+                </label>
+              </div>
+              <label>Observações (opcional)
+                <textarea id="bkObs" rows="3" placeholder="Ex.: retorno, primeira consulta, sintomas…"></textarea>
+              </label>
+              <button class="btn btn-wa" type="submit">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+                Confirmar pelo WhatsApp
+              </button>
+              <p class="form-note">Ao confirmar, o WhatsApp abre com a sua solicitação já preenchida — é só enviar. Você também pode ligar para <a href="tel:+551147154200">(11) 4715-4200</a>.</p>
+              <div class="form-ok" id="formOk" role="status"></div>
+            </form>
+
+            <aside class="info-card reveal" id="contato">
+              <div>
+                <h3>Endereço</h3>
+                <p>Rua das Figueiras, 123 — Centro<br />São Roque/SP — CEP 18130-000<br />Estacionamento próprio no local</p>
+              </div>
+              <div>
+                <h3>Horários de atendimento</h3>
+                <ul class="hours">
+                  <li><span>Segunda a sexta</span><b>7h às 19h</b></li>
+                  <li><span>Sábado</span><b>8h às 12h</b></li>
+                  <li><span>Domingo e feriados</span><b>Fechado</b></li>
+                  <li><span>Coleta de exames</span><b>7h às 10h</b></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Fale com a gente</h3>
+                <p>Telefone: <a href="tel:+551147154200">(11) 4715-4200</a><br />
+                WhatsApp: <a href="https://wa.me/5511999994200" target="_blank" rel="noopener">(11) 99999-4200</a><br />
+                E-mail: <a href="mailto:contato@clinicavitta.com.br">contato@clinicavitta.com.br</a></p>
+              </div>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%A3o+Roque+SP+centro" target="_blank" rel="noopener">Como chegar (Google Maps)</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block alt">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>Perguntas frequentes</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>Preciso de encaminhamento para marcar com um especialista?</summary>
+              <p>Não. Você pode agendar direto com o especialista de sua escolha. Se tiver dúvida sobre qual procurar, comece pela Clínica Geral — o médico avalia e encaminha, se necessário.</p>
+            </details>
+            <details>
+              <summary>Quais exames são feitos na própria clínica?</summary>
+              <p>Exames laboratoriais (coleta no local), eletrocardiograma, teste ergométrico, MAPA, Holter, raio-X digital e ultrassonografia com agendamento.</p>
+            </details>
+            <details>
+              <summary>Como recebo o resultado dos meus exames?</summary>
+              <p>Os resultados ficam disponíveis no portal do paciente com login e senha entregues na recepção, e você recebe um aviso pelo WhatsApp quando estiverem prontos.</p>
+            </details>
+            <details>
+              <summary>Vocês atendem no mesmo dia?</summary>
+              <p>Sim, reservamos horários de encaixe todos os dias para Clínica Geral e Pediatria. Para as demais especialidades, a agenda costuma ter vagas em até 3 dias úteis.</p>
+            </details>
+            <details>
+              <summary>Quais formas de pagamento são aceitas no particular?</summary>
+              <p>Pix, cartões de crédito e débito (parcelamos consultas e pacotes de fisioterapia) e dinheiro.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <h3>Clínica Vitta</h3>
+            <p>Medicina e bem-estar em São Roque/SP. Consultas, exames e fisioterapia com atendimento humanizado desde 2013.</p>
+            <p style="margin-top:0.7rem">Responsável técnico: Dra. Mariana Costa — CRM-SP 128.456</p>
+          </div>
+          <div>
+            <h3>Navegação</h3>
+            <ul class="foot-links">
+              <li><a href="#especialidades">Especialidades</a></li>
+              <li><a href="#clinica">A clínica</a></li>
+              <li><a href="#equipe">Equipe</a></li>
+              <li><a href="#convenios">Convênios</a></li>
+              <li><a href="#agendar">Agendar consulta</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contato</h3>
+            <ul class="foot-links">
+              <li>Rua das Figueiras, 123 — Centro, São Roque/SP</li>
+              <li><a href="tel:+551147154200">(11) 4715-4200</a></li>
+              <li><a href="https://wa.me/5511999994200" target="_blank" rel="noopener">WhatsApp (11) 99999-4200</a></li>
+              <li><a href="mailto:contato@clinicavitta.com.br">contato@clinicavitta.com.br</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Clínica Vitta — Todos os direitos reservados.</span>
+          <span>Modelo de site demonstrativo para portfólio.</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/5511999994200?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Cl%C3%ADnica%20Vitta." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+    </a>
+
+    <script>
+      // Menu móvel
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileNav = document.getElementById('mobileNav');
+      menuBtn.addEventListener('click', function () {
+        var open = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      });
+      mobileNav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileNav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-label', 'Abrir menu');
+        }
+      });
+
+      // Links de especialidade pré-selecionam o formulário
+      var espSelect = document.getElementById('bkEsp');
+      document.querySelectorAll('[data-spec]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          espSelect.value = link.getAttribute('data-spec');
+        });
+      });
+
+      // Data mínima: hoje
+      var dataInput = document.getElementById('bkData');
+      var hoje = new Date();
+      var iso = hoje.toISOString().split('T')[0];
+      dataInput.min = iso;
+
+      // Agendamento -> WhatsApp
+      document.getElementById('bookForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nome = document.getElementById('bkNome').value.trim();
+        var fone = document.getElementById('bkFone').value.trim();
+        var esp = espSelect.value;
+        var conv = document.getElementById('bkConv').value;
+        var data = dataInput.value;
+        var periodo = document.getElementById('bkPeriodo').value;
+        var obs = document.getElementById('bkObs').value.trim();
+        var dataBR = data ? data.split('-').reverse().join('/') : '';
+        var linhas = [
+          'Olá! Gostaria de agendar uma consulta na Clínica Vitta.',
+          '',
+          'Nome: ' + nome,
+          'WhatsApp: ' + fone,
+          'Especialidade: ' + esp,
+          'Convênio: ' + conv,
+          'Data preferida: ' + dataBR + ' (' + periodo.toLowerCase() + ')'
+        ];
+        if (obs) linhas.push('Observações: ' + obs);
+        var url = 'https://wa.me/5511999994200?text=' + encodeURIComponent(linhas.join('\n'));
+        var ok = document.getElementById('formOk');
+        ok.textContent = 'Tudo certo, ' + nome.split(' ')[0] + '! Abrimos o WhatsApp com a sua solicitação preenchida — é só tocar em enviar por lá.';
+        ok.classList.add('show');
+        window.open(url, '_blank', 'noopener');
+      });
+
+      // Calculadora de IMC
+      document.getElementById('imcForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var peso = parseFloat(document.getElementById('imcPeso').value.replace(',', '.'));
+        var altura = parseFloat(document.getElementById('imcAltura').value.replace(',', '.'));
+        var box = document.getElementById('imcResult');
+        if (!peso || !altura || altura <= 0) {
+          box.textContent = 'Confira os valores: use peso em kg e altura em metros (ex.: 1,70).';
+          return;
+        }
+        if (altura > 3) altura = altura / 100; // digitou em cm
+        var imc = peso / (altura * altura);
+        var faixa, dica;
+        if (imc < 18.5) { faixa = 'Abaixo do peso'; dica = 'Vale investigar com um clínico e um nutricionista.'; }
+        else if (imc < 25) { faixa = 'Peso saudável'; dica = 'Continue assim: mantenha o check-up anual em dia.'; }
+        else if (imc < 30) { faixa = 'Sobrepeso'; dica = 'Uma avaliação médica ajuda a ajustar hábitos e prevenir doenças.'; }
+        else { faixa = 'Obesidade'; dica = 'Agende uma avaliação: nossa equipe monta um plano de acompanhamento para você.'; }
+        box.innerHTML = 'Seu IMC é <b>' + imc.toFixed(1).replace('.', ',') + '</b> — <span class="faixa">' + faixa + '</span><br>' + dica;
+      });
+
+    </script>
+  </body>
+</html>
